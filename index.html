@@ -1,0 +1,51 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VaultSave</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/fx.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.13.2/ethers.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://unpkg.com/lucide@0.383.0/dist/umd/lucide.min.js"></script></head><body>
+<div class="aurora"><i></i></div><div id="scrim"></div>
+<aside id="sidebar"><div class="brand"><i data-lucide="box"></i><b class="appName"></b></div>
+<nav id="nav"></nav>
+<div class="sec"><i data-lucide="shield-check"></i><b>Your Funds. Your Control.</b><small>Non-custodial by design.</small></div></aside>
+<div id="main"><header><button id="burger" class="ico"><i data-lucide="menu"></i></button>
+<button id="net" class="pill" title="Switch network">Network</button><span class="grow"></span>
+<button class="ico" id="bell"><i data-lucide="bell"></i></button>
+<button class="btn" id="walletBtn">Connect Wallet</button></header>
+<main>
+<section class="page" id="home"><div class="hero"><div><h1>Save smarter.<br><span>Stay in control.</span></h1>
+<p>A decentralized savings experience that helps you build financial discipline, reach your goals and stay in control of your crypto.</p>
+<div class="row"><button class="btn walletAct">Connect Wallet</button><button class="btn ghost" data-go="create">Start Saving</button></div></div>
+<div class="vault"><svg class="vaultsvg" viewBox="0 0 280 280" fill="none"><defs><radialGradient id="vg"><stop offset="0" stop-color="#00E6C3" stop-opacity=".3"/><stop offset="1" stop-color="#00E6C3" stop-opacity="0"/></radialGradient></defs><circle class="vg" cx="140" cy="140" r="136" fill="url(#vg)"/><circle class="v1" cx="140" cy="140" r="122" stroke="#00E6C3" stroke-opacity=".5" stroke-width="8" stroke-dasharray="1.2 10.1"/><circle cx="140" cy="140" r="104" stroke="#00E6C3" stroke-opacity=".18"/><circle class="v2" cx="140" cy="140" r="92" stroke="#64F5D2" stroke-opacity=".5" stroke-dasharray="40 14 4 14"/><circle cx="140" cy="140" r="66" fill="#0B1D20" stroke="#00E6C3" stroke-opacity=".4"/><circle cx="140" cy="140" r="50" stroke="#00E6C3" stroke-opacity=".25"/><g class="vh"><path d="M140 100v80M100 140h80" stroke="#00E6C3" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/><circle cx="140" cy="140" r="14" fill="#00E6C3"/></g></svg></div></div>
+<div class="grid4" id="stats"></div>
+<div class="card"><div class="row between"><h3>Plan progress</h3><div class="seg" id="period"><button class="on">7D</button><button>30D</button><button>90D</button><button>All</button></div></div>
+<div class="chartBox"><canvas id="chart"></canvas><svg class="ghost" viewBox="0 0 600 200" preserveAspectRatio="none"><defs><linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#00E6C3" stop-opacity=".25"/><stop offset="1" stop-color="#00E6C3" stop-opacity="0"/></linearGradient></defs><path class="gl" d="M0 50H600M0 100H600M0 150H600"/><path class="ar" d="M0 170 C80 160 120 120 200 130 S330 70 400 80 S520 30 600 20 V200 H0Z" fill="url(#g)"/><path class="line" d="M0 170 C80 160 120 120 200 130 S330 70 400 80 S520 30 600 20"/></svg><p class="empty" id="chartEmpty">Illustrative curve only. Your real progress appears after your first plan.</p></div></div>
+<h3>Supported assets</h3><div class="assets" id="assets"></div><h3>Savings modes</h3><div class="grid4" id="modesGrid"></div>
+<div class="card"><h3>Recent activity</h3><p class="empty">No activity yet.</p></div></section>
+
+<section class="page" id="my"><h2>My Savings</h2><div class="seg" id="filter"><button class="on">All</button><button>Active</button><button>Completed</button><button>Withdrawn</button></div><div id="plans"></div></section>
+
+<section class="page" id="create"><h2>Create Savings</h2><div class="split"><div class="card">
+<label>Asset</label><div class="grid3" id="tokenPick"></div>
+<label>Plan name<input id="fName" maxlength="40" placeholder="e.g. Laptop fund"></label>
+<label>Target amount<input id="fTarget" type="number" min="0" step="any" placeholder="0.00"></label>
+<label>Savings mode</label><div class="grid2" id="createModes"></div>
+<label>Duration (days)<input id="fDays" type="number" min="1" placeholder="30"></label>
+<label>Deposit frequency<select id="fFreq"><option>Daily</option><option>Weekly</option><option>Monthly</option><option>Custom</option></select></label>
+<label class="chk"><input type="checkbox" id="fOk"> I have reviewed and understood the savings conditions.</label>
+<button class="btn" id="createBtn" disabled>Create Savings Plan</button><p class="err" id="cErr"></p></div>
+<div class="card"><h3>Summary</h3><div id="summary"></div></div></div></section>
+
+<section class="page" id="history"><h2>Savings History</h2><div class="row"><input placeholder="Search by hash or token" id="hSearch"><select><option>All status</option><option>Successful</option><option>Pending</option><option>Failed</option></select></div>
+<div class="card"><p class="empty">No transactions yet. Confirmed transactions will appear here with explorer links.</p></div></section>
+
+<section class="page" id="leaderboard"><h2>Leaderboard</h2><div class="seg"><button class="on">Daily</button><button>Weekly</button><button>Monthly</button><button>All-time</button></div>
+<div class="card"><p class="empty">No ranking data. This view will show real contract or indexer data once connected.</p></div></section>
+
+<section class="page" id="settings"><h2>Settings</h2><div class="card" id="setBox"></div></section>
+
+<section class="page" id="help"><h2>Help / FAQ</h2><div id="faq"></div>
+<div class="card"><h3>Security &amp; transparency</h3><p>Non-custodial: you sign every transaction. Rules live in the smart contract. This interface makes no audit or safety guarantee; none has been verified.</p></div></section>
+</main></div>
+<div class="modal" id="modal"><div class="mbox"><button class="ico close" id="mClose"><i data-lucide="x"></i></button><div id="mBody"></div></div></div>
+<div id="toasts"></div>
+<script src="js/config.js"></script><script src="js/wallet.js"></script><script src="js/savings.js"></script><script src="js/navigation.js"></script><script src="js/app.js"></script><script src="js/fx.js"></script></body></html>
