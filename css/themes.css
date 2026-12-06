@@ -1,0 +1,6 @@
+/* Theme palettes: switch with <html data-theme="teal|black|white|blue"> */
+:root{--ar:0,230,195;--bgr:3,11,13;--on:#021614;color-scheme:dark}
+[data-theme=black]{--bg:#000;--bg2:#0a0a0a;--card:#111;--el:#1a1a1a;--a:#fff;--a2:#d4d4d4;--soft:#e5e5e5;--tx:#fafafa;--mut:#8a8a8a;--bd:rgba(255,255,255,.12);--ar:255,255,255;--bgr:0,0,0;--on:#000}
+[data-theme=white]{--bg:#F4F7F9;--bg2:#fff;--card:#fff;--el:#EAF0F3;--a:#00A88C;--a2:#00806B;--soft:#00C4A3;--tx:#0B1D20;--mut:#5B7270;--bd:rgba(0,120,105,.18);--ar:0,168,140;--bgr:244,247,249;--on:#fff;--ok:#0E9F6E;--warn:#B7791F;--err:#D6334F;color-scheme:light}
+[data-theme=blue]{--bg:#050B1A;--bg2:#0A1428;--card:#0F1C38;--el:#16264A;--a:#3B82F6;--a2:#2563EB;--soft:#7FB0FF;--tx:#F1F6FF;--mut:#8FA3C7;--bd:rgba(59,130,246,.22);--ar:59,130,246;--bgr:5,11,26;--on:#fff}
+body,#sidebar,input,select{transition:background-color .4s,color .4s,border-color .4s}
